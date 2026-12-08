@@ -1,5 +1,7 @@
 import { MB, hex, shade, mix } from '../engine/mesh.js';
 
+const concrete = '#9a9a96';
+const yellow = '#d8b020';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // Oriented strut/cylinder between 3D points `p0` and `p1` using `m.cyl`
