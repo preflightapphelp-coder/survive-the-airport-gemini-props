@@ -2,6 +2,9 @@
 // under a soft studio light, with a slowly orbiting camera. ?i=N opens model N; the list on the left jumps anywhere.
 // It only reads the game's model builders (and the survival map, for the buildings and props that are built straight
 import { propMesh } from './render/props.js';
+import { propMesh2 } from './render/props2.js';
+import { propMesh2Veg } from './render/props2-veg.js';
+import { propMesh2Zombie } from './render/props2-zombie.js';
 // into the map); nothing here is used by the game itself.
 import { Renderer } from './engine/renderer.js';
 import { MB, hex } from './engine/mesh.js';
@@ -68,6 +71,9 @@ add('Airport props', 'Gate seats', () => one(seatsMesh()));
 add('Airport props', 'Tree', () => { const m = new MB(); tree(m, 0, 0, 2.4, 0, 0); return one(m); });
 add('Airport props', 'Pine tree', () => { const m = new MB(); tree(m, 0, 0, 2.4, 2, 0); return one(m); });
 for (const [k, n] of [['jetbridge','Jet bridge'],['uld','ULD cargo container'],['cone','Traffic cone'],['fence','Chain-link fence'],['carousel','Baggage carousel'],['board','Departure board'],['vending','Vending machine'],['stanchions','Queue stanchions'],['planter','Planter'],['bin','Litter bin'],['suitcases','Suitcases'],['seats','Gate seats'],['tree','Tree'],['pine','Pine tree']]) add('Airport props (Gemini)', n, () => one(propMesh(k)));
+for (const [k, n] of [['checkin','Check-in counter'],['kiosk','Kiosk'],['scanner','Scanner'],['metaldetector','Metal detector'],['bench','Bench'],['infodesk','Info desk'],['atm','ATM'],['phonecharge','Phone charging station'],['newsstand','Newsstand'],['cafetable','Cafe table'],['luggagecart','Luggage cart'],['wetfloor','Wet floor sign'],['tvscreen','TV screen'],['fireext','Fire extinguisher'],['barrier','Barrier'],['gpu','Ground power unit'],['airstairs','Air stairs'],['chocks','Chocks'],['windsock','Windsock'],['barrel','Barrel'],['pallet','Pallet'],['jersey','Jersey barrier'],['lamppost','Apron light pole'],['bollard','Bollard'],['debris','Debris'],['abandonedcar','Abandoned car']]) add('New props: terminal & ramp (Gemini)', n, () => one(propMesh2(k)));
+for (const [k, n] of [['bush','Bush'],['hedge','Hedge'],['tallgrass','Tall grass'],['flowers','Flowers'],['deciduous2','Leafy tree'],['birch','Birch'],['deadtree','Dead tree'],['rock','Rock'],['stump','Stump'],['weeds','Weeds']]) add('New props: vegetation (Gemini)', n, () => one(propMesh2Veg(k)));
+for (const [k, n] of [['bloodysuitcase','Bloody suitcase'],['bloodsplat','Blood splatter'],['bloodtrail','Blood trail'],['brokenwall','Blown-out wall'],['rubble','Rubble'],['barricade','Barricade'],['boardedwindow','Boarded window'],['overturnedcart','Overturned cart'],['scatteredbags','Scattered bags'],['bodybag','Body bag'],['quarantinetape','Quarantine tape'],['medtent','Medical tent'],['brokenglass','Broken glass'],['firebarrel','Fire barrel'],['sandbags','Sandbags'],['warningsign','Warning sign']]) add('New props: zombie (Gemini)', n, () => one(propMesh2Zombie(k)));
 // buildable pieces
 for (const k of PIECE_ORDER) add('Buildable pieces', (PIECES[k] && PIECES[k].name) || k, () => one(pieceMesh(k)));
 add('Buildable pieces', 'Door leaf (swinging)', () => one(doorLeafMesh()));
