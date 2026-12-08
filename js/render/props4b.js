@@ -192,7 +192,7 @@ export function propMesh4B(kind, m = new MB()) {
       addCot(m, 3.4, 1.5, 0.15, canvas);
       // IV stands beside cots
       for (const ix of [-2.4, 1.0, 4.4]) {
-        m.disc(ix, 0, 1.5, 0.45, 0.06, steel, 8);
+        m.disc(ix, 1.5, 0.45, 0.06, steel, 8);
         m.cyl(ix, 0.06, 1.5, 0.06, 2.4, metal, { seg: 6 });
         m.box(ix, 2.25, 1.5, 0.24, 0.36, 0.14, hullWhite, { emi: 0.35 });
       }
