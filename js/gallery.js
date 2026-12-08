@@ -5,6 +5,7 @@ import { propMesh } from './render/props.js';
 import { propMesh2 } from './render/props2.js';
 import { propMesh2Veg } from './render/props2-veg.js';
 import { propMesh2Zombie } from './render/props2-zombie.js';
+import { propMesh2Military } from './render/props2-military.js';
 // into the map); nothing here is used by the game itself.
 import { Renderer } from './engine/renderer.js';
 import { MB, hex } from './engine/mesh.js';
@@ -74,6 +75,7 @@ for (const [k, n] of [['jetbridge','Jet bridge'],['uld','ULD cargo container'],[
 for (const [k, n] of [['checkin','Check-in counter'],['kiosk','Kiosk'],['scanner','Scanner'],['metaldetector','Metal detector'],['bench','Bench'],['infodesk','Info desk'],['atm','ATM'],['phonecharge','Phone charging station'],['newsstand','Newsstand'],['cafetable','Cafe table'],['luggagecart','Luggage cart'],['wetfloor','Wet floor sign'],['tvscreen','TV screen'],['fireext','Fire extinguisher'],['barrier','Barrier'],['gpu','Ground power unit'],['airstairs','Air stairs'],['chocks','Chocks'],['windsock','Windsock'],['barrel','Barrel'],['pallet','Pallet'],['jersey','Jersey barrier'],['lamppost','Apron light pole'],['bollard','Bollard'],['debris','Debris'],['abandonedcar','Abandoned car']]) add('New props: terminal & ramp (Gemini)', n, () => one(propMesh2(k)));
 for (const [k, n] of [['bush','Bush'],['hedge','Hedge'],['tallgrass','Tall grass'],['flowers','Flowers'],['deciduous2','Leafy tree'],['birch','Birch'],['deadtree','Dead tree'],['rock','Rock'],['stump','Stump'],['weeds','Weeds']]) add('New props: vegetation (Gemini)', n, () => one(propMesh2Veg(k)));
 for (const [k, n] of [['bloodysuitcase','Bloody suitcase'],['bloodsplat','Blood splatter'],['bloodtrail','Blood trail'],['brokenwall','Blown-out wall'],['rubble','Rubble'],['barricade','Barricade'],['boardedwindow','Boarded window'],['overturnedcart','Overturned cart'],['scatteredbags','Scattered bags'],['bodybag','Body bag'],['quarantinetape','Quarantine tape'],['medtent','Medical tent'],['brokenglass','Broken glass'],['firebarrel','Fire barrel'],['sandbags','Sandbags'],['warningsign','Warning sign']]) add('New props: zombie (Gemini)', n, () => one(propMesh2Zombie(k)));
+for (const [k, n] of [['tank','Tank'],['humvee','Humvee'],['humveewreck','Burned-out Humvee'],['helicopter','Helicopter'],['helicrash','Crashed helicopter'],['apc','Armored personnel carrier'],['militarytruck','Army truck'],['sandbagbunker','Sandbag bunker'],['hesco','HESCO barriers'],['checkpoint','Checkpoint'],['watchtower','Watchtower'],['razorwire','Razor wire'],['ammocrates','Ammo crates'],['fuelcans','Fuel cans'],['commandtent','Command tent'],['fieldradio','Field radio table'],['stretcher','Stretcher'],['barricadecz','Czech hedgehog'],['searchlight','Searchlight'],['flagpole','Flagpole']]) add('New props: military (Gemini)', n, () => one(propMesh2Military(k)));
 // buildable pieces
 for (const k of PIECE_ORDER) add('Buildable pieces', (PIECES[k] && PIECES[k].name) || k, () => one(pieceMesh(k)));
 add('Buildable pieces', 'Door leaf (swinging)', () => one(doorLeafMesh()));
